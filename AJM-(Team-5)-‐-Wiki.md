@@ -67,64 +67,63 @@ G = (V,E) be an undirected graph.
 - (u,v)∈ E has a positive weight
 - 𝑤(𝑢,𝑣) > 0
 - w(u,v)>0 representing battery consumption (energy units).
-
+----
 - Let ChargingStations ⊆ V be the set of nodes with recharging capability.
 - Let B_MAX ∈ ℕ be the drone's battery capacity (discrete units).
 
 ----
 ## State space 𝑆
 
-S: Each state is a pair
+- S: Each state is a pair
 
-## 𝑠 =(location,battery_remaining)
+- 𝑠 = (location,battery_remaining)
+- Where location ∈ V and battery_remaining ∈ \{0,1,...,B_MAX\}.
 
-**where location ∈ V and battery_remaining ∈ \{0,1,...,B_MAX\}.**
-
-## Thus ∣𝑆∣≤∣𝑉∣×(𝐵_𝑀𝐴𝑋+1)
+- Thus ∣𝑆∣≤∣𝑉∣×(𝐵_𝑀𝐴𝑋+1)
 
 ## Actions 𝐴(𝑠)
 
-### A(s): for state 
+- A(s): for state 
 
-## 𝑠 = (𝑢,𝑏)
+- 𝑠 = (𝑢,𝑏)
 
-**Move(u → v) for every neighbor**
+- Move(u → v) for every neighbor
 
-## u such that 𝑤(𝑢,𝑣) ≤ 𝑏
+- u such that 𝑤(𝑢,𝑣) ≤ 𝑏
 
-**w(u,v) ≤ b. This action is only allowed if the drone has enough battery for the edge.**
+- w(u,v) ≤ b. (This action is only allowed if the drone has enough battery for the edge)
 
-## Recharge (only available if 𝑢 ∈ ChargingStations u ∈ ChargingStations and 𝑏 < 𝐵_𝑀𝐴𝑋)
+ **Recharge (only available if 𝑢 ∈ ChargingStations u ∈ ChargingStations and 𝑏 < 𝐵_𝑀𝐴𝑋)**
 
-**This action sets battery back to full.**
+- This action sets battery back to full.
 
-### Transition function result(s, action):
+## Transition function result(s, action):
 
-**If action = Move(u→v) and 𝑠 = (𝑢,𝑏)**
+- If action = Move(u→v) and 𝑠 = (𝑢,𝑏)
 
-## s=(u,b): 𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏), 𝑀𝑜𝑣𝑒(𝑢→𝑣)) = (𝑣, 𝑏−𝑤(𝑢,𝑣))
+s=(u,b): 𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏), 𝑀𝑜𝑣𝑒(𝑢→𝑣)) = (𝑣, 𝑏−𝑤(𝑢,𝑣))
 
-**result((u,b),Move(u→v))=(v, b−w(u,v))**
+result((u,b),Move(u→v))=(v, b−w(u,v))
 
-## If action = Recharge at 𝑢
+- If action = Recharge at 𝑢
 
-## u:𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏),𝑅𝑒𝑐ℎ𝑎𝑟𝑔𝑒)=(𝑢,𝐵_𝑀𝐴𝑋)
+u:𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏),𝑅𝑒𝑐ℎ𝑎𝑟𝑔𝑒)=(𝑢,𝐵_𝑀𝐴𝑋)
 
-### Action cost cost(s, action) (edge weight model):
+## Action cost cost(s, action) (edge weight model):
 
-## cost((u,b), Move(u→v)) = w(u,v) (energy consumption for the edge).
+- cost((u,b), Move(u→v)) = w(u,v) (energy consumption for the edge).
 
-**cost((u,b), Recharge) = 0 (recharge does not consume battery; it restores battery but does not reduce total energy consumed).**
+- cost((u,b), Recharge) = 0 (recharge does not consume battery; it restores battery but does not reduce total energy consumed).**
 
 ## Path cost / evaluation (for UCS / Best-First with f = path_cost):
 
-**The path cost for a sequence of actions is the sum of edge weights along the path (recharge actions contribute 0).**
+- The path cost for a sequence of actions is the sum of edge weights along the path (recharge actions contribute 0).
 
-### Initial and goal states
+## Initial and goal states
 
-## initial_state = (StartNode, B_INITIAL).
+- initial_state = (StartNode, B_INITIAL).
 
-## is_goal((loc,b)) returns True if loc == GoalNode. Battery remaining at goal may be any non-negative value (the drone must simply arrive)
+- is_goal((loc,b)) returns True if loc == GoalNode. Battery remaining at goal may be any non-negative value (the drone must simply arrive)
 
 ----
 
