@@ -1,6 +1,6 @@
-# 1. Problem Selection
+# Autonomous Delivery Drone with Limited Battery Capacity
 
-## Autonomous Delivery Drone with Limited Battery Capacity
+##1. Problem selection
 
 ### Problem Description
 
