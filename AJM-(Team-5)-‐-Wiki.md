@@ -47,3 +47,88 @@ We selected Uniform Cost Search as our main algorithm for the following reasons:
 - **Optimality:** UCS guarantees the path found will be the one with the lowest total battery consumption, which is the primary goal in our problem.
 
 - **Realism:** In real-world delivery scenarios, energy efficiency is more important than simply minimizing the number of moves.
+---- 
+# 3. State Space Definition
+
+## Overview (short)
+
+We model the delivery-drone problem as a search in a weighted graph with battery constraints and recharge stations.
+A state must encode both the drone’s location and its remaining battery. Actions are moving along edges (consuming battery) or recharging at special nodes (restoring battery). The search cost is the total energy consumed (sum of edge weights). The search must never take a move that would reduce battery below zero.
+
+## Formal definitions
+
+### Environment (graph):
+
+## Let 𝐺 = (𝑉,𝐸)
+## G = (V,E) be an undirected graph.
+
+**Each edge**
+## (𝑢,𝑣) ∈ 𝐸
+
+**(u,v)∈ E has a positive weight**
+
+## 𝑤(𝑢,𝑣) > 0
+
+**w(u,v)>0 representing battery consumption (energy units).**
+
+## Let ChargingStations ⊆ V be the set of nodes with recharging capability.
+
+## Let B_MAX ∈ ℕ be the drone's battery capacity (discrete units).
+
+----
+## State space 𝑆
+
+### S: Each state is a pair
+
+## 𝑠 =(location,battery_remaining)
+
+**where location ∈ V and battery_remaining ∈ \{0,1,...,B_MAX\}.**
+
+## Thus ∣𝑆∣≤∣𝑉∣×(𝐵_𝑀𝐴𝑋+1)
+
+## Actions 𝐴(𝑠)
+
+### A(s): for state 
+
+## 𝑠 = (𝑢,𝑏)
+
+**Move(u → v) for every neighbor**
+
+## u such that 𝑤(𝑢,𝑣) ≤ 𝑏
+
+**w(u,v) ≤ b. This action is only allowed if the drone has enough battery for the edge.**
+
+## Recharge (only available if 𝑢 ∈ ChargingStations u ∈ ChargingStations and 𝑏 < 𝐵_𝑀𝐴𝑋)
+
+**This action sets battery back to full.**
+
+### Transition function result(s, action):
+
+**If action = Move(u→v) and 𝑠 = (𝑢,𝑏)**
+
+## s=(u,b): 𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏), 𝑀𝑜𝑣𝑒(𝑢→𝑣)) = (𝑣, 𝑏−𝑤(𝑢,𝑣))
+
+**result((u,b),Move(u→v))=(v, b−w(u,v))**
+
+## If action = Recharge at 𝑢
+
+## u:𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏),𝑅𝑒𝑐ℎ𝑎𝑟𝑔𝑒)=(𝑢,𝐵_𝑀𝐴𝑋)
+
+### Action cost cost(s, action) (edge weight model):
+
+## cost((u,b), Move(u→v)) = w(u,v) (energy consumption for the edge).
+
+**cost((u,b), Recharge) = 0 (recharge does not consume battery; it restores battery but does not reduce total energy consumed).**
+
+## Path cost / evaluation (for UCS / Best-First with f = path_cost):
+
+**The path cost for a sequence of actions is the sum of edge weights along the path (recharge actions contribute 0).**
+
+### Initial and goal states
+
+## initial_state = (StartNode, B_INITIAL).
+
+## is_goal((loc,b)) returns True if loc == GoalNode. Battery remaining at goal may be any non-negative value (the drone must simply arrive)
+
+----
+
