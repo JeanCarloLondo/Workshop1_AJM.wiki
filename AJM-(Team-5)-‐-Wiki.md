@@ -18,15 +18,15 @@ Some intermediate locations contain charging stations, which can fully recharge 
 
 ## Algorithms Compared
 
-**For this problem, we evaluated two uninformed search algorithms:**
+For this problem, we evaluated two uninformed search algorithms:
 
-### **_Uniform Cost Search (UCS)_** – Implemented as a Best-First Search variant where the evaluation function is defined as:
+**Uniform Cost Search (UCS)** – Implemented as a Best-First Search variant where the evaluation function is defined as:
 
-## 𝑓(𝑛)=path_cost(𝑛)
+𝑓(𝑛)=path_cost(𝑛)
 
-This means the algorithm always expands the node with the lowest accumulated cost from the start state.
+**This means the algorithm always expands the node with the lowest accumulated cost from the start state.**
 
-### **_Breadth-First Search (BFS)_** – Explores the search space level by level, expanding all nodes at a given depth before moving to the next depth. BFS does not consider varying action costs; it assumes all edges have equal cost.
+**Breadth-First Search (BFS)**: Explores the search space level by level, expanding all nodes at a given depth before moving to the next depth. BFS does not consider varying action costs; it assumes all edges have equal cost.
 
 
 ## Comparison Table
@@ -59,26 +59,22 @@ A state must encode both the drone’s location and its remaining battery. Actio
 
 ### Environment (graph):
 
-## Let 𝐺 = (𝑉,𝐸)
-## G = (V,E) be an undirected graph.
+Let 𝐺 = (𝑉,𝐸)
+G = (V,E) be an undirected graph.
 
-**Each edge**
-## (𝑢,𝑣) ∈ 𝐸
+### Each edge
+- (𝑢,𝑣) ∈ 𝐸
+- (u,v)∈ E has a positive weight
+- 𝑤(𝑢,𝑣) > 0
+- w(u,v)>0 representing battery consumption (energy units).
 
-**(u,v)∈ E has a positive weight**
-
-## 𝑤(𝑢,𝑣) > 0
-
-**w(u,v)>0 representing battery consumption (energy units).**
-
-## Let ChargingStations ⊆ V be the set of nodes with recharging capability.
-
-## Let B_MAX ∈ ℕ be the drone's battery capacity (discrete units).
+- Let ChargingStations ⊆ V be the set of nodes with recharging capability.
+- Let B_MAX ∈ ℕ be the drone's battery capacity (discrete units).
 
 ----
 ## State space 𝑆
 
-### S: Each state is a pair
+S: Each state is a pair
 
 ## 𝑠 =(location,battery_remaining)
 
