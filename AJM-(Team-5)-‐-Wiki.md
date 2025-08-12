@@ -22,7 +22,7 @@ For this problem, we evaluated two uninformed search algorithms:
 
 **Uniform Cost Search (UCS)** – Implemented as a Best-First Search variant where the evaluation function is defined as:
 
-𝑓(𝑛)=path_cost(𝑛)
+**𝑓(𝑛)=path_cost(𝑛)**
 
 **This means the algorithm always expands the node with the lowest accumulated cost from the start state.**
 
@@ -54,7 +54,7 @@ We selected Uniform Cost Search as our main algorithm for the following reasons:
 
 We model the delivery-drone problem as a search in a weighted graph with battery constraints and recharge stations.
 A state must encode both the drone’s location and its remaining battery. Actions are moving along edges (consuming battery) or recharging at special nodes (restoring battery). The search cost is the total energy consumed (sum of edge weights). The search must never take a move that would reduce battery below zero.
-
+----
 ## Formal definitions
 
 ### Environment (graph):
