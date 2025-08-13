@@ -180,3 +180,32 @@ First expansions: Expands nodes strictly in breadth order, ignoring path costs.
 - The larger frontier size in UCS is expected because it must maintain a priority queue sorted by path cost and may revisit states with lower costs.
 
 - In real-world applications where energy cost matters more than speed, UCS is the preferred choice. If path length (steps) is the only concern and all moves cost the same, BFS could be considered.
+---
+
+# Conclusions
+
+This project allowed us to tackle a realistic route planning problem for an autonomous delivery drone with battery limitations, integrating both theoretical and practical aspects of search algorithms.
+
+From a technical perspective:
+
+- We successfully modeled the problem as a state space search in a weighted graph with additional constraints (battery capacity, recharge stations).
+
+- We implemented and compared Uniform Cost Search and Breadth-First Search, analyzing their performance in terms of optimality, runtime, nodes expanded, and frontier size.
+
+- The results clearly showed how UCS guarantees optimality in scenarios with variable costs, while BFS sacrifices optimality for slightly better runtime and fewer expansions.
+
+- We learned how priority queues (via heapq) and FIFO queues (via deque) affect search behavior and performance.
+
+**From a learning experience perspective:**
+
+Even though the initial scope was to implement and compare two algorithms, we decided to explore more than the required number purely out of curiosity and the desire to deepen our understanding.
+
+**This extra effort helped us:**
+
+- Strengthen our algorithmic thinking and Python implementation skills.
+
+- Improve our problem modeling abilities for AI search problems.
+
+- Gain hands-on experience with performance metrics and algorithmic trade-offs.
+
+- Overall, the project was an enriching experience for us as students of the course and as future systems engineers, reinforcing both our theoretical knowledge and our ability to translate it into practical, working solutions.
