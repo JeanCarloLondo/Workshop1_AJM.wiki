@@ -127,3 +127,56 @@ u:𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏),𝑅𝑒𝑐ℎ𝑎𝑟𝑔𝑒)=(𝑢,�
 
 ----
 
+# 4. Presentation of results
+
+<img width="1227" height="482" alt="Presentación resultados" src="https://github.com/user-attachments/assets/4d04e414-d9fb-4b34-ae72-61f54c93d4db" />
+
+## Analysis:
+
+### Observed Results:
+
+**Uniform Cost Search (UCS)**
+
+Path found: Center → Est1 → C → Customer
+
+Total energy cost: 6
+
+Nodes expanded: 9
+
+Max frontier size: 13
+
+Runtime: 0.000053 s
+
+First expansions: Shows expansion in order of lowest accumulated cost, with multiple re-expansions due to better cost paths being found.
+
+**Breadth-First Search (BFS)**
+
+Path found: Center → A → C → Customer
+
+Total energy cost: 9
+
+Nodes expanded: 6
+
+Max frontier size: 6
+
+Runtime: 0.000021 s
+
+First expansions: Expands nodes strictly in breadth order, ignoring path costs.
+
+| Feature              | Uniform Cost Search (UCS)               | Breadth-First Search (BFS)         |
+|----------------------|-----------------------------------------|-------------------------------------|
+| **Optimality**       | Found the lowest-cost path (**6**)    |  F ound a higher-cost path (**9**) |
+| **Expansion strategy** | Expands nodes by **lowest path cost**  | Expands nodes level-by-level        |
+| **Nodes expanded**   | 9 (more expansions to ensure optimality) | 6 (less expansions but not optimal) |
+| **Frontier size**    | 13 (larger due to re-checking costs)     | 6 (smaller due to no cost checks)   |
+| **Runtime**          | Slightly slower (**0.000053 s**)         | Slightly faster (**0.000021 s**)    |
+
+## Interpretation
+
+- UCS outperforms BFS in solution quality – it guarantees the most energy-efficient route, which is crucial for battery-limited drones.
+
+- BFS is faster and expands fewer nodes, but ignores edge weights, leading to less efficient routes in terms of battery usage.
+
+- The larger frontier size in UCS is expected because it must maintain a priority queue sorted by path cost and may revisit states with lower costs.
+
+- In real-world applications where energy cost matters more than speed, UCS is the preferred choice. If path length (steps) is the only concern and all moves cost the same, BFS could be considered.
