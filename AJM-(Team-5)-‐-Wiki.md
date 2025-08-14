@@ -163,13 +163,13 @@ Runtime: 0.000021 s
 
 First expansions: Expands nodes strictly in breadth order, ignoring path costs.
 
-| Feature              | Uniform Cost Search (UCS)               | Breadth-First Search (BFS)         |
-|----------------------|-----------------------------------------|-------------------------------------|
-| **Optimality**       | Found the lowest-cost path (**6**)    |  F ound a higher-cost path (**9**) |
-| **Expansion strategy** | Expands nodes by **lowest path cost**  | Expands nodes level-by-level        |
-| **Nodes expanded**   | 9 (more expansions to ensure optimality) | 6 (less expansions but not optimal) |
-| **Frontier size**    | 13 (larger due to re-checking costs)     | 6 (smaller due to no cost checks)   |
-| **Runtime**          | Slightly slower (**0.000053 s**)         | Slightly faster (**0.000021 s**)    |
+| Feature              | Uniform Cost Search (UCS)               | Breadth-First Search (BFS)         | Depth-First Search (DFS |
+|----------------------|-----------------------------------------|-------------------------------------|------------------------------------- 
+| **Optimality**       | Found the lowest-cost path (**6**)    |  F ound a higher-cost path (**9**) | Does not care about cost path 
+| **Expansion strategy** | Expands nodes by **lowest path cost**  | Expands nodes level-by-level        | Expands node and its children until goal or stuck 
+| **Nodes expanded**   | 9 (more expansions to ensure optimality) | 6 (less expansions but not optimal) | 4 (lucky I guess) 
+| **Frontier size**    | 13 (larger due to re-checking costs)     | 6 (smaller due to no cost checks)   | 4 (smaller due to no cost checks and luck) 
+| **Runtime**          | Slightly slower (**0.000053 s**)         | Slightly faster (**0.000021 s**)    | Slowest (**3.857 s **) (First time running it)
 
 ## Interpretation
 
@@ -180,6 +180,8 @@ First expansions: Expands nodes strictly in breadth order, ignoring path costs.
 - The larger frontier size in UCS is expected because it must maintain a priority queue sorted by path cost and may revisit states with lower costs.
 
 - In real-world applications where energy cost matters more than speed, UCS is the preferred choice. If path length (steps) is the only concern and all moves cost the same, BFS could be considered.
+
+- DFS is slower and shorter (out of luck) because coincidentially the first option goes to one of the fastest solutions. However it doesn't guarantee its optmality 
 ---
 
 # Conclusions
