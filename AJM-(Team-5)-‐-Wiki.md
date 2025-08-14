@@ -32,7 +32,7 @@ For this problem, we evaluated two uninformed search algorithms:
 ## Comparison Table
 
 Property | Uniform Cost Search (UCS) | Breadth-First Search (BFS) | Depth-First Search (DFS)
--- | -- | --
+-- | -- | -- | --
 Completeness | Yes – guarantees finding a solution if one exists. | Yes – guarantees finding a solution if one exists. | No - it can be directed to an infinite cicle if depth limit is not defined (which will not happen because of its purity). 
 Optimality | Yes – always finds the least-cost path. | Only if all actions have the same cost. | No - it can find longer solutions even if a shorter one exists.
 Memory | High – keeps all frontier nodes in a priority queue. | High – keeps all frontier nodes in a FIFO queue. | Low - it only keeps the actual path and neighbor nodes. 
