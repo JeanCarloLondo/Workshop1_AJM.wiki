@@ -130,7 +130,6 @@ u:𝑟𝑒𝑠𝑢𝑙𝑡((𝑢,𝑏),𝑅𝑒𝑐ℎ𝑎𝑟𝑔𝑒)=(𝑢,�
 # 4. Presentation of results
 
 <img width="1227" height="482" alt="Presentación resultados" src="https://github.com/user-attachments/assets/4d04e414-d9fb-4b34-ae72-61f54c93d4db" />
-![DFS Time](https://github.com/user-attachments/assets/c4a8264d-9125-4a08-9fe0-c5d62c63cf6a)
 
 ## Analysis:
 
