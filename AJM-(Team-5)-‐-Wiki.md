@@ -163,13 +163,27 @@ Runtime: 0.000021 s
 
 First expansions: Expands nodes strictly in breadth order, ignoring path costs.
 
+** Depth-First Search ** 
+
+Path found: Center → A → B → Customer
+
+Total energy cost: Pure DFS does not care about costs
+
+Nodes expanded: 4
+
+Max frontier size: 4
+
+Runtime: 3.857 s
+
+First expansions: DFS expands nodes down to the deepest level before backtracking.
+
 | Feature              | Uniform Cost Search (UCS)               | Breadth-First Search (BFS)         | Depth-First Search (DFS |
-|----------------------|-----------------------------------------|-------------------------------------|------------------------------------- 
-| **Optimality**       | Found the lowest-cost path (**6**)    |  F ound a higher-cost path (**9**) | Does not care about cost path 
-| **Expansion strategy** | Expands nodes by **lowest path cost**  | Expands nodes level-by-level        | Expands node and its children until goal or stuck 
-| **Nodes expanded**   | 9 (more expansions to ensure optimality) | 6 (less expansions but not optimal) | 4 (lucky I guess) 
-| **Frontier size**    | 13 (larger due to re-checking costs)     | 6 (smaller due to no cost checks)   | 4 (smaller due to no cost checks and luck) 
-| **Runtime**          | Slightly slower (**0.000053 s**)         | Slightly faster (**0.000021 s**)    | Slowest (**3.857 s **) (First time running it)
+|----------------------|-----------------------------------------|-------------------------------------|------------------------------------- |
+| **Optimality**       | Found the lowest-cost path (**6**)    |  F ound a higher-cost path (**9**) | Does not care about cost path |
+| **Expansion strategy** | Expands nodes by **lowest path cost**  | Expands nodes level-by-level        | Expands node and its children until final goal or stuck (backtracks) | 
+| **Nodes expanded**   | 9 (more expansions to ensure optimality) | 6 (less expansions but not optimal) | 4 (lucky I guess) |
+| **Frontier size**    | 13 (larger due to re-checking costs)     | 6 (smaller due to no cost checks)   | 4 (smaller due to no cost checks and luck) |
+| **Runtime**          | Slightly slower (**0.000053 s**)         | Slightly faster (**0.000021 s**)    | Slowest (**3.857 s **) (First time running it) |
 
 ## Interpretation
 
@@ -181,7 +195,8 @@ First expansions: Expands nodes strictly in breadth order, ignoring path costs.
 
 - In real-world applications where energy cost matters more than speed, UCS is the preferred choice. If path length (steps) is the only concern and all moves cost the same, BFS could be considered.
 
-- DFS is slower and shorter (out of luck) because coincidentially the first option goes to one of the fastest solutions. However it doesn't guarantee its optmality 
+- DFS is slower and shorter (out of luck) because coincidentially the first option goes to one of the fastest solutions (it ignores path costs). However it doesn't guarantee its optmality 
+
 ---
 
 # Conclusions
@@ -197,6 +212,8 @@ From a technical perspective:
 - The results clearly showed how UCS guarantees optimality in scenarios with variable costs, while BFS sacrifices optimality for slightly better runtime and fewer expansions.
 
 - We learned how priority queues (via heapq) and FIFO queues (via deque) affect search behavior and performance.
+
+- DFS really is not useful for the activity (worst of them all) 
 
 **From a learning experience perspective:**
 
