@@ -228,3 +228,102 @@ Even though the initial scope was to implement and compare two algorithms, we de
 - Gain hands-on experience with performance metrics and algorithmic trade-offs.
 
 - Overall, the project was an enriching experience for us as students of the course and as future systems engineers, reinforcing both our theoretical knowledge and our ability to translate it into practical, working solutions.
+# Section 2. Evolutionary Algorithm Problems
+
+## 2.1 Problem Description
+
+In this project, we address the problem of scheduling multiple dishes in a **multi-dish kitchen in record time**. The kitchen has to prepare **five dishes** using **three resources**: **Oven (M1)**, **Stove (M2)**, and **Blender (M3)**.  
+
+Each dish is modeled as a **job** with a **sequence of operations** (e.g., blend → sauté → bake). Machines cannot process two operations simultaneously, and each dish must respect its internal order.  
+
+**Goal:** minimize the **total completion time (makespan)** required to finish all dishes.
+
+**Alternate mapping:** this problem can also be represented as a **“Course plan”** where each course has prerequisites. The objective is to find a **valid order** that also minimizes penalties.
+
+---
+
+# 2. Algorithm Justification
+
+## Why a Genetic Algorithm (GA)?
+
+We selected a **Genetic Algorithm (GA)** for the following reasons:
+
+- **Huge, discrete search space**: the number of permutations grows combinatorially.  
+- **Constraints**: precedence within each job and exclusivity of machine usage.  
+- **Flexible objective**: we can combine makespan with additional priorities or deadlines.  
+
+A GA explores such combinatorial spaces without requiring gradients or convexity, and it produces **good feasible schedules** in reasonable time.
+
+---
+
+# 3. Representation
+
+## Chromosome Encoding
+
+- **Gene**: a concrete operation \((\text{job } J_k, \text{index } i)\).  
+- **Chromosome**: a permutation of all operations across all jobs.  
+- Individuals are **valid by construction**, since job precedence is respected in the encoding.
+
+## Resources
+
+- `M1` → **Oven**  
+- `M2` → **Stove**  
+- `M3` → **Blender**
+
+---
+
+# 4. Fitness Function
+
+1. Build a feasible schedule from the chromosome, enforcing:
+   - **Job precedence** (job ready time).  
+   - **Machine availability** (machine ready time).  
+
+2. Compute the **makespan** = maximum end time across all operations.  
+
+3. Since GA maximizes by default, we use:  
+   **`fitness = -makespan`**
+
+---
+
+# 5. Genetic Operators
+
+- **Selection:** tournament of size 2.  
+- **Crossover:** preserve a slice from one parent and fill remaining positions from the other, ensuring uniqueness.  
+- **Mutation:** swap two genes with probability \(p\).  
+- **Initial population:** individuals always respect constraints.  
+- **Stopping criteria:** number of generations, stagnation, or time limit.  
+- **Elitism (recommended):** keep the best individual unchanged for the next generation.
+
+---
+
+# 6. Mapping to Code Variants
+
+- **Job-Shop (kitchen)**: scheduling code with makespan calculation.  
+- **Course plan (prerequisites)**: ordering problem with prerequisite constraints.  
+
+---
+
+# 7. Suggested Parameters
+
+- **Population size:** 30–60  
+- **Generations:** 150  
+- **Mutation probability:** 0.15–0.25  
+- **Selection:** tournament(2)  
+- **Replacement:** generational with elitism  
+
+---
+
+# 8. Deliverables
+
+- `GeneticAlgorithm.py` → GA implementation  
+- Screenshot/CSV of best **schedule** and **makespan**
+
+---
+
+# 9. Quick Start
+
+1. Use the provided `jobs_kitchen_example.json` or pass your own file via `--jobs-file`.  
+2. Run:
+
+```bash
+python GeneticAlgorithm.py --pop-size 40 --generations 150 --mutation 0.2 --seed 42
